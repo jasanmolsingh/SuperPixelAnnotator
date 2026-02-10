@@ -373,11 +373,23 @@ Sometimes popups appear behind other windows — check your taskbar.
 ---
 
 
-# 📜 License
+## 🙌 Acknowledgement
+
+The research work and data collection for this project was conducted in the KAMS Lab (Dept. of Agricultural Sciences, Clemson University). 
+
+KAMS Lab (https://bulent931.wixsite.com/bulent/kams-lab)
 
 ---
 
-# 🙌 Author
+
+## 👤 Author
+Jasanmol Singh, M.Sc.
+
+Ph.D. Student | Clemson University, Clemson, SC, USA
+
+[Email](jasanms@clemson.edu) | [Personal Website](https://sites.google.com/view/jasanmolsingh/about)
+
+---
 
 
 
