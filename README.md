@@ -25,5 +25,17 @@ It uses **SLIC superpixels** and an interactive UI (Matplotlib + Tkinter) to lab
 | 255 | Ignore (unlabeled) |
 
 ## Repository Structure (expected)
-This script expects the following relative paths (you can edit them in `main()`):
+This script expects the following relative paths:
 
+dataset_mixture/
+├─ images/
+│ └─ train/
+│ ├─ image1.jpg
+│ ├─ image2.jpg
+│ └─ ...
+└─ masks/
+└─ train/
+└─ superpixels_labels/
+├─ image1.png
+├─ image2.png
+└─ ...
