@@ -1,14 +1,8 @@
 # Python
 __pycache__/
 *.pyc
-*.pyo
-*.pyd
 .venv/
 venv/
-env/
-*.egg-info/
-build/
-dist/
 
 # OS / editors
 .DS_Store
@@ -16,16 +10,10 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Your outputs / dataset (do not commit)
+# Dataset + outputs (do not commit)
 dataset_mixture/
-*.png
-*.jpg
-*.jpeg
-
-# If you DO want to keep images elsewhere in repo, remove the 3 lines above
-# and instead only ignore specific output folders/files.
+dataset_mixture/**
 
 # Logs
-*.txt
-!README.md
-!requirements.txt
+processed_log_superpixels.txt
+skipped_log_superpixels.txt
