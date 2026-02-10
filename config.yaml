@@ -1,0 +1,11 @@
+dataset:
+image_dir: "dataset/images/train"
+mask_dir: "dataset/masks/train/superpixels_labels"
+
+slic:
+n_segments: 1200
+compactness: 15
+sigma: 1
+
+labels:
+ignore_label: 255
