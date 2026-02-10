@@ -1,11 +1,13 @@
 dataset:
-image_dir: "dataset/images/train"
-mask_dir: "dataset/masks/train/superpixels_labels"
+  image_dir: "dataset/images/train"
+  mask_dir: "dataset/masks/train/superpixels_labels"
+  log_file: "dataset/masks/train/processed_log_superpixels.txt"
+  skip_file: "dataset/masks/train/skipped_log_superpixels.txt"
 
 slic:
-n_segments: 1200
-compactness: 15
-sigma: 1
+  n_segments: 1200
+  compactness: 15
+  sigma: 1
 
 labels:
-ignore_label: 255
+  ignore_label: 255
