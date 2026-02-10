@@ -12,6 +12,7 @@ import tkinter as tk
 from skimage.segmentation import slic
 
 
+
 # 2. GLOBAL CONFIG
 label_map = {
     6: "Dead Crop",
@@ -401,4 +402,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
