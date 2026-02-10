@@ -12,17 +12,19 @@ Instead of labeling every pixel manually (which is extremely slow 😩), this to
 
 This guide explains **everything you need**, even if you are using a tool like this for the first time.
 
+If this tool helps your research, consider ⭐ starring the repository and cite it using the citation.cff file!
+
 ---
 
 # ⚡ Quick Start
 
-* git clone https://github.com/jasanmolsingh/SuperPixelAnnotator.git
+ git clone https://github.com/jasanmolsingh/SuperPixelAnnotator.git
 
-* cd SuperPixelAnnotator
+ cd SuperPixelAnnotator
 
-* pip install -r requirements.txt
+ pip install -r requirements.txt
 
-* python superpixel_annotator_v3.py
+ python superpixel_annotator_v3.py
 
 ---
 
@@ -408,6 +410,121 @@ Ph.D. Student | Clemson University, Clemson, SC, USA
 
 ---
 
+## 🔧 Utility Scripts (Optional but Helpful)
 
+In addition to the main annotation tool, this repository includes a few **small helper scripts** to make debugging and setup easier.
 
-If this tool helps your research, consider ⭐ starring the repository!
+👉 These scripts are **optional** — you do NOT need them to run the annotator, but they can be very useful for first-time setup and troubleshooting.
+
+---
+
+### ✅ `check_requirements.py` — Environment & Dependency Checker
+
+This script helps you **verify your Python environment before running the annotator**.
+
+#### ✔️ What it does
+
+* Checks whether required Python packages are installed:
+
+  * `numpy`
+  * `opencv-python`
+  * `matplotlib`
+  * `scikit-image`
+* Automatically installs any missing packages using `pip`
+* Prints useful system information such as:
+
+  * Operating system
+  * Python version and executable path
+  * CPU details (if available)
+  * GPU / CUDA / Apple MPS status (if PyTorch is installed)
+  * NVIDIA GPU info via `nvidia-smi` (if available)
+
+#### ✔️ When should you use it?
+
+* Before running `superpixel_annotator_v3.py` for the **first time**
+* If the annotator crashes due to missing packages
+* When running the code on a **new machine, server, or virtual environment**
+* If you want to confirm whether CUDA / GPU is detected (informational only)
+
+#### ▶️ How to run it
+
+From inside the repository folder:
+
+```bash
+python check_requirements.py
+```
+
+📌 Safe to run multiple times
+📌 Does **NOT** modify your dataset
+📌 Only installs missing Python packages if needed
+
+---
+
+### 🔍 `check_masked_image.py` — Verify Mask Contents
+
+This script provides a **quick sanity check** for your generated segmentation masks.
+
+#### ✔️ What it does
+
+* Loads a mask PNG file (grayscale)
+* Prints all **unique pixel values** found in the mask
+
+This helps you verify:
+
+* Which class IDs are present
+* Whether unlabeled pixels (`255`) still exist
+* Whether any unexpected values appear (possible bug)
+
+#### ✔️ Example Use Case
+
+After labeling an image, you may want to confirm the mask contains only valid labels.
+
+**Expected output example:**
+
+```
+[  1   3   4 255]
+```
+
+This means:
+
+* Soil (1)
+* White Clover (3)
+* Tall Fescue (4)
+* Unlabeled pixels (255)
+
+#### ▶️ How to use it
+
+1. Open `check_masked_image.py`
+2. Update the mask path to point to a mask you want to inspect:
+
+```python
+mask = cv2.imread(
+    "dataset/masks/train/superpixels_labels/your_image.png",
+    cv2.IMREAD_GRAYSCALE
+)
+```
+
+3. Run:
+
+```bash
+python check_masked_image.py
+```
+
+📌 This script does **not** modify any files
+📌 It is only for inspection and debugging
+
+---
+
+## 📝 Notes About These Scripts
+
+* These scripts are **helpers**, not part of the main annotation workflow
+* You can safely ignore them if everything works fine
+* They are especially useful for:
+
+  * First-time users
+  * Debugging dataset issues
+  * Verifying annotation correctness
+
+---
+
+If this tool helps your research, consider ⭐ starring the repository, leave a comment and please do cite it!
