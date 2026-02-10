@@ -313,10 +313,10 @@ def ask_after_close_action():
 
 # 6. MAIN LOOP
 def main():
-    image_dir = "dataset_mixture/images/train"
-    mask_dir = "dataset_mixture/masks/train/superpixels_labels"
-    log_file = "dataset_mixture/masks/train/processed_log_superpixels.txt"
-    skip_file = "dataset_mixture/masks/train/skipped_log_superpixels.txt"
+    image_dir = "dataset/images/train"
+    mask_dir = "dataset/masks/train/superpixels_labels"
+    log_file = "dataset/masks/train/processed_log_superpixels.txt"
+    skip_file = "dataset/masks/train/skipped_log_superpixels.txt"
 
     os.makedirs(mask_dir, exist_ok=True)
     os.makedirs(os.path.dirname(log_file), exist_ok=True)
@@ -401,3 +401,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
