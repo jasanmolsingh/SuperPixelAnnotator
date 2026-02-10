@@ -391,26 +391,10 @@ Sometimes popups appear behind other windows — check your taskbar.
 
 ---
 
-
-## 🙌 Acknowledgement
-
-The research work and data collection for this project was conducted in the KAMS Lab (Dept. of Agricultural Sciences, Clemson University). 
-
-KAMS Lab (https://bulent931.wixsite.com/bulent/kams-lab)
-
 ---
 
 
-## 👤 Author
-Jasanmol Singh, M.Sc.
-
-Ph.D. Student | Clemson University, Clemson, SC, USA
-
-[Email](jasanms@clemson.edu) | [Personal Website](https://sites.google.com/view/jasanmolsingh/about)
-
----
-
-## 🔧 Utility Scripts (Optional but Helpful)
+## 🔧 Optional Utility Scripts (Not mandatory but Helpful)
 
 In addition to the main annotation tool, this repository includes a few **small helper scripts** to make debugging and setup easier.
 
@@ -526,5 +510,24 @@ python check_masked_image.py
   * Verifying annotation correctness
 
 ---
+
+## 🙌 Acknowledgement
+
+The research work and data collection for this project was conducted in the KAMS Lab (Dept. of Agricultural Sciences, Clemson University). 
+
+KAMS Lab (https://bulent931.wixsite.com/bulent/kams-lab)
+
+---
+
+
+## 👤 Author
+Jasanmol Singh, M.Sc.
+
+Ph.D. Student | Clemson University, Clemson, SC, USA
+
+[Email](jasanms@clemson.edu) | [Personal Website](https://sites.google.com/view/jasanmolsingh/about)
+
+---
+
 
 If this tool helps your research, consider ⭐ starring the repository, leave a comment and please do cite it!
