@@ -1,3 +1,8 @@
+![Python](https://img.shields.io/badge/Python-3.11-blue.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
+![Status](https://img.shields.io/badge/Status-Active-success.svg)
+
 # 🌿 SuperPixelAnnotator — Label your images by just clicking
 
 Welcome! 👋
@@ -6,6 +11,18 @@ This repository contains a **superpixel-based semantic annotation tool** designe
 Instead of labeling every pixel manually (which is extremely slow 😩), this tool divides images into small regions called **superpixels**. You simply click a region and assign a class — fast, efficient, and practical for building deep learning datasets.
 
 This guide explains **everything you need**, even if you are using a tool like this for the first time.
+
+---
+
+# ⚡ Quick Start
+
+* git clone https://github.com/jasanmolsingh/SuperPixelAnnotator.git
+
+* cd SuperPixelAnnotator
+
+* pip install -r requirements.txt
+
+* python superpixel_annotator_v3.py
 
 ---
 
