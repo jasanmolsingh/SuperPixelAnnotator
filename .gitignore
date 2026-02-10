@@ -1,19 +1,27 @@
-# Python
+# --- Python ---
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# --- Virtual environments ---
 .venv/
 venv/
+env/
 
-# OS / editors
+# --- OS / editor junk ---
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
 
-# Dataset + outputs (do not commit)
+# --- Your project data (KEEP REPO CODE-ONLY) ---
 dataset_mixture/
-dataset_mixture/**
 
-# Logs
+# --- Logs created by the script ---
 processed_log_superpixels.txt
 skipped_log_superpixels.txt
+*_log_*.txt
