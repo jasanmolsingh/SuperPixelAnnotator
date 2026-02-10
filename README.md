@@ -1,18 +1,24 @@
-# SuperPixelAnnotator
+# 🌿 SuperPixelAnnotator (Mixed Forage Crop Semantic Labeling)
 
-A lightweight **superpixel-based semantic annotation tool** for mixed forage crop species imagery.
-It uses **SLIC superpixels** and an interactive UI (Matplotlib + Tkinter) to label superpixels quickly and save pixel masks.
+A simple **superpixel-based semantic annotation tool** for **mixed forage crop species** using **SLIC superpixels** + a fast click-to-label workflow.
 
-## Features
-- SLIC superpixel segmentation (skimage)
-- Left-click to assign a class to a superpixel (popup menu)
-- Right-click to erase a superpixel label (set to IGNORE=255)
-- Undo support
-- Save masks to disk
-- Progress stats: labeled superpixels vs total
-- Labels include: Background, Soil, Alfalfa, White Clover, Tall Fescue, Weed, **Dead Crop**
+✅ Includes label support for **Dead Crop** + multiple forage species.
 
-## Label Map
+---
+
+## ✨ Features
+- 🧩 **SLIC superpixels** for fast region labeling
+- 🖱️ **Left click** → choose a class to assign to a superpixel
+- 🧽 **Right click** → erase label (set to IGNORE / 255)
+- ↩️ **Undo** support
+- 💾 Save masks anytime
+- 🔁 Refresh same image quickly (hotkey)
+- 🧾 Tracks completed and skipped images using logs
+
+---
+
+## 🏷️ Classes (Label Map)
+
 | ID | Class |
 |---:|------|
 | 0 | Background |
@@ -22,20 +28,26 @@ It uses **SLIC superpixels** and an interactive UI (Matplotlib + Tkinter) to lab
 | 4 | Tall Fescue |
 | 5 | Weed |
 | 6 | Dead Crop |
-| 255 | Ignore (unlabeled) |
 
-## Repository Structure (expected)
-This script expects the following relative paths:
+Each class is also visualized with a mask color overlay 🎨.
 
-dataset_mixture/
-├─ images/
-│ └─ train/
-│ ├─ image1.jpg
-│ ├─ image2.jpg
-│ └─ ...
-└─ masks/
-└─ train/
-└─ superpixels_labels/
-├─ image1.png
-├─ image2.png
-└─ ...
+---
+
+## 📦 Requirements
+- Python **3.11.9**
+- Packages:
+  - opencv-python
+  - numpy
+  - matplotlib
+  - scikit-image
+
+✅ `tkinter` is required (usually bundled with Python on Windows/macOS).
+
+---
+
+## ⚙️ Installation
+
+```bash
+git clone https://github.com/jasanmolsingh/SuperPixelAnnotator.git
+cd SuperPixelAnnotator
+pip install -r requirements.txt
