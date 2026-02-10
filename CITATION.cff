@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "SuperPixelAnnotator"
+message: "If you use this software, please cite it as below."
+type: software
+
+authors:
+
+* family-names: "Singh"
+  given-names: "Jasanmol"
+
+repository-code: "[https://github.com/jasanmolsingh/SuperPixelAnnotator](https://github.com/jasanmolsingh/SuperPixelAnnotator)"
+
+abstract: "A superpixel-based semantic annotation tool for creating segmentation datasets of mixed forage crop species."
+
+keywords:
+
+* semantic segmentation
+* annotation tool
+* superpixels
+* computer vision
+* agriculture
+* deep learning
+
+license: MIT
+version: 1.0.0
+date-released: 2026-01-01
