@@ -1,19 +1,19 @@
-# 🌿 SuperPixelAnnotator (Mixed Forage Crop Semantic Labeling)
+# 🌿 SuperPixelAnnotator
 
-A simple **superpixel-based semantic annotation tool** for **mixed forage crop species** using **SLIC superpixels** + a fast click-to-label workflow.
+A **superpixel-based semantic annotation tool** for **mixed forage crop species** using **SLIC superpixels** + a fast click-to-label workflow.
 
-✅ Includes label support for **Dead Crop** + multiple forage species.
+✅ This version includes **Dead Crop** label.
 
 ---
 
 ## ✨ Features
-- 🧩 **SLIC superpixels** for fast region labeling
-- 🖱️ **Left click** → choose a class to assign to a superpixel
+- 🧩 **SLIC superpixels** for quick region labeling
+- 🖱️ **Left click** → select a class and label a superpixel
 - 🧽 **Right click** → erase label (set to IGNORE / 255)
-- ↩️ **Undo** support
+- ↩️ Undo support
 - 💾 Save masks anytime
-- 🔁 Refresh same image quickly (hotkey)
-- 🧾 Tracks completed and skipped images using logs
+- 🔁 Refresh same image quickly
+- 🧾 Keeps track of **done** and **skipped** images using log files
 
 ---
 
@@ -29,25 +29,18 @@ A simple **superpixel-based semantic annotation tool** for **mixed forage crop s
 | 5 | Weed |
 | 6 | Dead Crop |
 
-Each class is also visualized with a mask color overlay 🎨.
-
 ---
 
-## 📦 Requirements
+## 🧰 Requirements
 - Python **3.11.9**
-- Packages:
-  - opencv-python
-  - numpy
-  - matplotlib
-  - scikit-image
-
-✅ `tkinter` is required (usually bundled with Python on Windows/macOS).
+- Dependencies in `requirements.txt`
+- ✅ `tkinter` required (GUI)
 
 ---
 
 ## ⚙️ Installation
 
+### 1) Clone the repository
 ```bash
 git clone https://github.com/jasanmolsingh/SuperPixelAnnotator.git
 cd SuperPixelAnnotator
-pip install -r requirements.txt
