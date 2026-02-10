@@ -161,7 +161,7 @@ Inside the repository folder, create this EXACT structure:
 
 ```
 SuperPixelAnnotator/
-└── dataset_/
+└── dataset/
     ├── images/
     │   └── train/
     │       ├── image1.jpg
@@ -177,14 +177,14 @@ SuperPixelAnnotator/
 Inside the repo folder:
 
 ```bash
-mkdir -p dataset_/images/train
-mkdir -p dataset_/masks/train/superpixels_labels
+mkdir -p dataset/images/train
+mkdir -p dataset/masks/train/superpixels_labels
 ```
 
 Now copy your training images into:
 
 ```
-dataset_/images/train/
+dataset/images/train/
 ```
 
 ⚠️ Leave the `superpixels_labels` folder empty — the tool fills it automatically.
@@ -210,7 +210,7 @@ The script will:
 1️⃣ Read images from:
 
 ```
-dataset_/images/train
+dataset/images/train
 ```
 
 2️⃣ Generate superpixels automatically.
@@ -218,7 +218,7 @@ dataset_/images/train
 3️⃣ Check if a mask already exists:
 
 ```
-dataset_/masks/train/superpixels_labels/<image>.png
+dataset/masks/train/superpixels_labels/<image>.png
 ```
 
 * If YES → it loads your previous progress
@@ -317,13 +317,13 @@ Two log files track progress:
 ### ✔️ Completed Images
 
 ```
-dataset_/masks/train/processed_log_superpixels.txt
+dataset/masks/train/processed_log_superpixels.txt
 ```
 
 ### ✔️ Skipped Images
 
 ```
-dataset_/masks/train/skipped_log_superpixels.txt
+dataset/masks/train/skipped_log_superpixels.txt
 ```
 
 You can stop anytime without losing work.
@@ -353,7 +353,7 @@ You can stop anytime without losing work.
 Check:
 
 ```
-dataset_/images/train/
+dataset/images/train/
 ```
 
 Also verify extensions:
