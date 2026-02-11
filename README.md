@@ -15,6 +15,10 @@ This guide explains **everything you need**, even if you are using a tool like t
 If this tool helps your research, consider ⭐ starring the repository and cite it using the citation.cff file!
 
 ---
+## Recommended Version
+👉 Use **v2.0+** for all new annotations.  
+v1 is preserved for reproducibility.
+---
 
 # ⚡ Quick Start
 
