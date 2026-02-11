@@ -18,6 +18,7 @@ If this tool helps your research, consider ⭐ starring the repository and cite 
 ## Recommended Version
 👉 Use **v2.0+** for all new annotations.  
 v1 is preserved for reproducibility.
+No changes needed.
 ---
 
 # ⚡ Quick Start
@@ -28,7 +29,7 @@ v1 is preserved for reproducibility.
 
  pip install -r requirements.txt
 
- python superpixel_annotator_v3.py
+ python superpixel_annotator_version2.py
 
 ---
 
@@ -219,7 +220,7 @@ dataset/images/train/
 From inside the repo folder:
 
 ```bash
-python superpixel_annotator_v3.py
+python superpixel_annotator_version2.py
 ```
 
 That’s it — the annotator window will open 🎉
