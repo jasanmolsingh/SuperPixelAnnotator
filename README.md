@@ -29,7 +29,7 @@ No changes needed.
 
  pip install -r requirements.txt
 
- python superpixel_annotator_version2.py
+ python superpixel_annotator_v2.0.py
 
 ---
 
@@ -220,7 +220,7 @@ dataset/images/train/
 From inside the repo folder:
 
 ```bash
-python superpixel_annotator_version2.py
+python superpixel_annotator_v2.0.py
 ```
 
 That’s it — the annotator window will open 🎉
