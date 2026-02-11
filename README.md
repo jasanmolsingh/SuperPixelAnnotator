@@ -3,185 +3,138 @@
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
 ![Status](https://img.shields.io/badge/Status-Active-success.svg)
 
-# 🌿 SuperPixelAnnotator — Label your images by just clicking
+# 🌿 SuperPixelAnnotator — Label Images by Just Clicking
 
-Welcome! 👋
-This repository contains a **superpixel-based semantic annotation tool** designed to help you quickly create **segmentation masks** for mixed forage crop species.
+Welcome! 👋  
+This repository provides a **superpixel-based semantic annotation tool** to help you quickly create segmentation masks for mixed forage crop species.
 
-Instead of labeling every pixel manually (which is extremely slow 😩), this tool divides images into small regions called **superpixels**. You simply click a region and assign a class — fast, efficient, and practical for building deep learning datasets.
+Instead of labeling every pixel manually (which is extremely slow 😩), this tool divides images into small regions called **superpixels**. You simply click a region, choose a class, and the mask is saved automatically.
 
-This guide explains **everything you need**, even if you are using a tool like this for the first time.
+Even if you have never used an annotation tool before — this guide will walk you through everything step-by-step.
 
-If this tool helps your research, consider ⭐ starring the repository and cite it using the citation.cff file!
-
----
-## Recommended Version
-👉 Use **v2.0+** for all new annotations.  
-v1 is preserved for reproducibility.
-No changes needed.
----
-
-# ⚡ Quick Start
-
- git clone https://github.com/jasanmolsingh/SuperPixelAnnotator.git
-
- cd SuperPixelAnnotator
-
- pip install -r requirements.txt
-
- python superpixel_annotator_v2.0.py
+If this tool helps your research, consider ⭐ starring the repository and citing it using the `CITATION.cff` file!
 
 ---
 
-# 🎯 What This Tool Does
+# 🆕 Two Versions — Which One Should You Use?
 
-👉 You give the tool a folder of images.
-👉 It opens them one by one.
-👉 Each image is automatically split into hundreds of small regions.
-👉 You click a region → choose a label → the tool saves a mask.
+This repository contains **two annotator versions**.
 
-Each pixel in the saved mask contains a **class ID**.
+## 🌱 v2.0 — Recommended for All New Annotations
 
-Example:
+Use this if you are starting a new dataset.
+
+**Why?**
+
+- ✅ Generates smarter superpixels designed for vegetation  
+- ✅ Separates plant regions more effectively  
+- ✅ Uses a **2-stage workflow** to make labeling easier  
+- ✅ Reduces mistakes when labeling soil vs vegetation  
+
+Run it with:
 
 ```
-Original Image → IMG_001.jpg
-Generated Mask → IMG_001.png
+python superpixel_annotator_v2.0.py
 ```
-
-The mask is a **grayscale PNG**, where:
-
-* Each pixel value = class ID
-* Unlabeled pixels = **255** (IGNORE)
 
 ---
 
-# 🏷️ Available Classes
+## 🧩 v1.0 — Classic Annotator (Kept for Reproducibility)
 
-| ID | Class        |
-| -: | ------------ |
-|  0 | Background   |
-|  1 | Soil         |
-|  2 | Alfalfa      |
-|  3 | White Clover |
-|  4 | Tall Fescue  |
-|  5 | Weed         |
-|  6 | Dead Crop    |
+This is the original version of the tool.
+
+Use it only if:
+
+- You need to reproduce older experiments  
+- You already started labeling with v1  
+
+Run it with:
+
+```
+python superpixel_annotator_v1.0.py
+```
+
+No setup changes are required between versions — both run almost the same way 👍
 
 ---
 
-# ✅ BEFORE YOU START
+# ⚡ Quick Start (Takes ~2 Minutes)
 
-## ✔️ Requirement 1 — Python Version
-
-Use:
+### 1️⃣ Download the Repository
 
 ```
-Python 3.11.9
-```
-
-Check your version:
-
-```bash
-python --version
-```
-
-If you see `Python 3.11.x` → you're good 👍
-
----
-
-# 🚀 FULL INSTALLATION (STEP-BY-STEP)
-
-## Step 1 — Download the Repository
-
-Open a terminal and run:
-
-```bash
 git clone https://github.com/jasanmolsingh/SuperPixelAnnotator.git
 cd SuperPixelAnnotator
 ```
 
-Now you are inside the project folder.
+### 2️⃣ Install Required Libraries
 
----
-
-## Step 2 — Install Python Libraries
-
-Run:
-
-```bash
+```
 pip install -r requirements.txt
 ```
 
-This installs:
+### 3️⃣ Run the Annotator (Recommended)
 
-* opencv-python → image reading/writing
-* numpy → fast array operations
-* matplotlib → display images + detect clicks
-* scikit-image → generates superpixels
+```
+python superpixel_annotator_v2.0.py
+```
 
-⚠️ One more dependency is required: **tkinter** (used for popup label selection).
-
----
-
-# 🖥️ Install tkinter (IMPORTANT)
-
-Many users skip this and the tool won’t open popups without it.
+That’s it — the labeling window should open 🎉
 
 ---
 
-## 🪟 Windows
+# 🐍 Python Requirement
 
-Good news — tkinter usually comes bundled with Python ✅
-No extra steps needed.
+Use **Python 3.11.9**
+
+Check your version:
+
+```
+python --version
+```
+
+If you see Python 3.11.x → you're good 👍
 
 ---
 
-## 🐧 Linux
+# ⚠️ IMPORTANT — Install tkinter (Popup Dependency)
 
-Install tkinter using your package manager.
+The class selection window uses **tkinter**.
 
-### Ubuntu / Debian
+### 🪟 Windows  
+Usually comes bundled with Python ✅
 
-```bash
+### 🐧 Linux (Ubuntu/Debian)
+
+```
 sudo apt-get update
 sudo apt-get install python3-tk
 ```
 
-### Fedora
+### 🐧 Fedora
 
-```bash
+```
 sudo dnf install python3-tkinter
 ```
 
-### Arch
+### 🍎 macOS
 
-```bash
-sudo pacman -S tk
+If using Homebrew Python:
+
 ```
-
----
-
-## 🍎 macOS
-
-If you installed Python from **python.org**, tkinter typically works out of the box ✅
-
-If using Homebrew Python, install Tcl/Tk:
-
-```bash
 brew install tcl-tk
 ```
 
-If tkinter still fails, the easiest solution is installing Python directly from python.org.
+If tkinter fails, installing Python from python.org typically fixes it.
 
 ---
 
-# 📁 VERY IMPORTANT — Dataset Setup
+# 📁 Dataset Setup (VERY IMPORTANT)
 
-This repository is intentionally **code-only**.
-Your dataset must be placed locally.
+This repository is intentionally **code-only**.  
+You must place your dataset locally.
 
-Inside the repository folder, create this EXACT structure:
+Create this structure:
 
 ```
 SuperPixelAnnotator/
@@ -193,16 +146,16 @@ SuperPixelAnnotator/
     │       └── ...
     └── masks/
         └── train/
-            └── superpixels_labels/
+            ├── superpixels_labels/        ← v1 output
+            └── superpixels_labels_v2/     ← v2 output
 ```
 
-### ✅ How to set this up quickly
+Create folders quickly:
 
-Inside the repo folder:
-
-```bash
+```
 mkdir -p dataset/images/train
 mkdir -p dataset/masks/train/superpixels_labels
+mkdir -p dataset/masks/train/superpixels_labels_v2
 ```
 
 Now copy your training images into:
@@ -211,328 +164,161 @@ Now copy your training images into:
 dataset/images/train/
 ```
 
-⚠️ Leave the `superpixels_labels` folder empty — the tool fills it automatically.
+Leave the mask folders empty — the tool fills them automatically ✅
 
 ---
 
-# ▶️ HOW TO RUN THE TOOL
-
-From inside the repo folder:
-
-```bash
-python superpixel_annotator_v2.0.py
-```
-
-That’s it — the annotator window will open 🎉
-
----
-
-# 🖼️ What Happens When You Run It
+# 🧠 What Happens When You Run the Tool?
 
 The script will:
 
-1️⃣ Read images from:
+- ✅ Read images from `dataset/images/train`  
+- ✅ Generate superpixels automatically  
+- ✅ Load existing masks if present  
+- ✅ Resume progress if you stopped earlier  
+- ✅ Display a color legend  
+- ✅ Let you label by clicking  
 
-```
-dataset/images/train
-```
+Each pixel in the saved mask stores a **class ID**.
 
-2️⃣ Generate superpixels automatically.
+Example:
 
-3️⃣ Check if a mask already exists:
+Original Image → `IMG_001.jpg`  
+Generated Mask → `IMG_001.png`  
 
-```
-dataset/masks/train/superpixels_labels/<image>.png
-```
-
-* If YES → it loads your previous progress
-* If NO → it creates a blank mask
-
-4️⃣ Show the image with a color legend.
-
-Now you can start labeling.
+Unlabeled pixels are saved as **255 (IGNORE)**.
 
 ---
 
-# 🕹️ HOW TO LABEL (Controls)
+# 🏷️ Available Classes
 
-## 🖱️ Mouse Controls
-
-### ✅ Left Click
-
-* Click any region.
-* A popup appears.
-* Choose a class.
-* The entire superpixel gets labeled.
-
-### ✅ Right Click
-
-Erases the label for that region.
-
-(sets pixel values back to **255 / IGNORE**)
+| ID | Class |
+|----|-------|
+| 0  | Background |
+| 1  | Soil |
+| 2  | Alfalfa |
+| 3  | White Clover |
+| 4  | Tall Fescue |
+| 5  | Weed |
+| 6  | Dead Crop |
 
 ---
 
-## ⌨️ Keyboard Shortcuts
+# 🖱️ How To Label (Controls)
 
-| Key           | What it does                |
-| ------------- | --------------------------- |
-| **S**         | 💾 Save mask immediately    |
-| **U**         | ↩️ Undo last action         |
-| **R**         | 💾 Save + reload SAME image |
-| **Q / N / D** | Close the image             |
+## Mouse
 
-⚠️ The display does NOT auto-refresh after each click (to prevent lag).
-Press **R** if you want a clean refreshed view.
+- **Left Click** → choose class → labels the entire superpixel  
+- **Right Click** → erase label (sets pixels back to 255)
+
+## Keyboard
+
+| Key | Action |
+|-----|--------|
+| S | 💾 Save mask |
+| U | ↩️ Undo |
+| R | 💾 Save + reload SAME image |
+| Q / N / D | Close the image |
+
+⚠️ The display does NOT auto-refresh after each click (to prevent lag).  
+Press **R** whenever you want a clean refreshed view.
 
 ---
 
 # ✅ After You Close an Image
 
-A popup will ask what you want to do next.
+A popup will ask what you want to do next:
 
-### 🔁 Refresh current image
+- 🔄 Refresh current image — reload with saved progress  
+- ⏭️ Skip — image will not appear again  
+- 🛑 Stop — safely exit and resume later  
+- ✅ Done — mark image as completed  
 
-Reopens the same image with saved progress.
+Progress is tracked automatically using log files inside `dataset/masks/train/`.
 
-Great when:
-
-* you want a cleaner view
-* undo stack should reset
-
----
-
-### ⏭️ Skip this image
-
-The tool writes the filename into:
-
-```
-skipped_log_superpixels.txt
-```
-
-You will NOT see this image again.
+You can stop anytime without losing work 👍
 
 ---
 
-### 🛑 Stop now (save & resume later)
+# 🌱 What Makes v2 Better? (Simple Explanation)
 
-Safely saves progress and exits.
+v1 labels everything at once.
 
-Next time you run the script — it resumes automatically 👍
+v2 guides you through labeling in a smarter way.
 
----
+### Stage A — Vegetation Only 🌿
+- Non-vegetation areas appear black  
+- They are NOT clickable  
+- You focus only on plants  
 
-### ✅ Save & Mark Done
+### Stage B — Full Image 🖼️
+After finishing plants, switch to full mode.
 
-Adds the image name to:
+Now you can label:
+- Soil  
+- Background  
+- Dead crop  
+- Remaining regions  
 
-```
-processed_log_superpixels.txt
-```
-
-That image is considered finished and won't reopen.
-
----
-
-# 🧾 How Resume Works (Very Useful Feature)
-
-Two log files track progress:
-
-### ✔️ Completed Images
-
-```
-dataset/masks/train/processed_log_superpixels.txt
-```
-
-### ✔️ Skipped Images
-
-```
-dataset/masks/train/skipped_log_superpixels.txt
-```
-
-You can stop anytime without losing work.
+v2 remembers your stage automatically — so you can stop and resume anytime.
 
 ---
 
-# 🧠 Important Things To Know
+# 💾 Output Files
 
-✅ Unlabeled pixels = **255**
-✅ Masks are grayscale PNG files
-✅ Each pixel stores a class ID
-✅ Existing masks automatically reload
-✅ Dataset is intentionally NOT stored in this repo
+Each labeled image creates a grayscale PNG mask with the same name.
 
----
+Example:  
+`IMG_001.jpg` → `IMG_001.png`
 
-# 🆘 Common Problems (Quick Fixes)
-
-## ❌ Popup not appearing
-
-👉 tkinter is probably missing → install it.
-
----
-
-## ❌ "Could not read image"
-
-Check:
+v1 saves masks to:
 
 ```
-dataset/images/train/
+dataset/masks/train/superpixels_labels/
 ```
 
-Also verify extensions:
+v2 saves masks to:
 
 ```
-.jpg  .jpeg  .png
+dataset/masks/train/superpixels_labels_v2/
 ```
 
 ---
 
-## ❌ Nothing happens when clicking
+# 🆘 Common Problems
 
-Make sure you clicked INSIDE the image window.
+### Popup not appearing  
+👉 tkinter is likely missing — install it.
 
-Sometimes popups appear behind other windows — check your taskbar.
+### "Could not read image"  
+Check that images exist in `dataset/images/train`  
+Supported formats: `.jpg`, `.jpeg`, `.png`
 
----
+### Clicking does nothing in v2  
+You are probably clicking a black region — those are non-vegetation areas during Stage A.
 
----
-
-
-## 🔧 Optional Utility Scripts (Not mandatory but Helpful)
-
-In addition to the main annotation tool, this repository includes a few **small helper scripts** to make debugging and setup easier.
-
-👉 These scripts are **optional** — you do NOT need them to run the annotator, but they can be very useful for first-time setup and troubleshooting.
+Switch to full mode when ready.
 
 ---
 
-### ✅ `check_requirements.py` — Environment & Dependency Checker
+# 🙌 Acknowledgement
 
-This script helps you **verify your Python environment before running the annotator**.
+The research work and data collection for this project was conducted in the **KAMS Lab**  
+Department of Agricultural Sciences, Clemson University  
 
-#### ✔️ What it does
-
-* Checks whether required Python packages are installed:
-
-  * `numpy`
-  * `opencv-python`
-  * `matplotlib`
-  * `scikit-image`
-* Automatically installs any missing packages using `pip`
-* Prints useful system information such as:
-
-  * Operating system
-  * Python version and executable path
-  * CPU details (if available)
-  * GPU / CUDA / Apple MPS status (if PyTorch is installed)
-  * NVIDIA GPU info via `nvidia-smi` (if available)
-
-#### ✔️ When should you use it?
-
-* Before running `superpixel_annotator_v3.py` for the **first time**
-* If the annotator crashes due to missing packages
-* When running the code on a **new machine, server, or virtual environment**
-* If you want to confirm whether CUDA / GPU is detected (informational only)
-
-#### ▶️ How to run it
-
-From inside the repository folder:
-
-```bash
-python check_requirements.py
-```
-
-📌 Safe to run multiple times
-📌 Does **NOT** modify your dataset
-📌 Only installs missing Python packages if needed
+KAMS Lab:  
+https://bulent931.wixsite.com/bulent/kams-lab
 
 ---
 
-### 🔍 `check_masked_image.py` — Verify Mask Contents
+# 👤 Author
 
-This script provides a **quick sanity check** for your generated segmentation masks.
+**Jasanmol Singh, M.Sc.**  
+Ph.D. Student | Clemson University, Clemson, SC, USA  
 
-#### ✔️ What it does
-
-* Loads a mask PNG file (grayscale)
-* Prints all **unique pixel values** found in the mask
-
-This helps you verify:
-
-* Which class IDs are present
-* Whether unlabeled pixels (`255`) still exist
-* Whether any unexpected values appear (possible bug)
-
-#### ✔️ Example Use Case
-
-After labeling an image, you may want to confirm the mask contains only valid labels.
-
-**Expected output example:**
-
-```
-[  1   3   4 255]
-```
-
-This means:
-
-* Soil (1)
-* White Clover (3)
-* Tall Fescue (4)
-* Unlabeled pixels (255)
-
-#### ▶️ How to use it
-
-1. Open `check_masked_image.py`
-2. Update the mask path to point to a mask you want to inspect:
-
-```python
-mask = cv2.imread(
-    "dataset/masks/train/superpixels_labels/your_image.png",
-    cv2.IMREAD_GRAYSCALE
-)
-```
-
-3. Run:
-
-```bash
-python check_masked_image.py
-```
-
-📌 This script does **not** modify any files
-📌 It is only for inspection and debugging
+Email: jasanms@clemson.edu  
+Website: https://sites.google.com/view/jasanmolsingh/about  
 
 ---
 
-## 📝 Notes About These Scripts
-
-* These scripts are **helpers**, not part of the main annotation workflow
-* You can safely ignore them if everything works fine
-* They are especially useful for:
-
-  * First-time users
-  * Debugging dataset issues
-  * Verifying annotation correctness
-
----
-
-## 🙌 Acknowledgement
-
-The research work and data collection for this project was conducted in the KAMS Lab (Dept. of Agricultural Sciences, Clemson University). 
-
-KAMS Lab (https://bulent931.wixsite.com/bulent/kams-lab)
-
----
-
-
-## 👤 Author
-Jasanmol Singh, M.Sc.
-
-Ph.D. Student | Clemson University, Clemson, SC, USA
-
-[Email](jasanms@clemson.edu) | [Personal Website](https://sites.google.com/view/jasanmolsingh/about)
-
----
-
-
-If this tool helps your research, consider ⭐ starring the repository, leave a comment and please do cite it!
+⭐ If this tool helps your research, please star the repository and cite it!
