@@ -1,9 +1,7 @@
 # SUPERPIXEL SEMANTIC ANNOTATOR FOR MIXED FORAGE CROP SPECIES
 # --------- Use Python 3.11.9 ------------
 
-# Originally saved by author as superpixel_annotator_v4.py
-
-# v4: vegetation-first + texture-aware SLIC superpixels (species-friendly)
+# v2: vegetation-first + texture-aware SLIC superpixels (species-friendly)
 #     + 2-stage labeling workflow:
 
 #       Stage A: vegetation-only view (non-veg black & non-labelable)
@@ -486,11 +484,11 @@ class SuperpixelAnnotator:
 def main():
     image_dir = "dataset_mixture/images/train"
 
-    # v4 outputs (new folder so you don't overwrite old masks)
-    mask_dir = "dataset_mixture/masks/train/superpixels_labels_v4"
-    log_file = "dataset_mixture/masks/train/processed_log_superpixels_v4.txt"
-    skip_file = "dataset_mixture/masks/train/skipped_log_superpixels_v4.txt"
-    stage_file = "dataset_mixture/masks/train/stage_log_superpixels_v4.txt"
+    # v2 outputs (new folder so you don't overwrite old masks)
+    mask_dir = "dataset_mixture/masks/train/superpixels_labels_v2"
+    log_file = "dataset_mixture/masks/train/processed_log_superpixels_v2.txt"
+    skip_file = "dataset_mixture/masks/train/skipped_log_superpixels_v2.txt"
+    stage_file = "dataset_mixture/masks/train/stage_log_superpixels_v2.txt"
 
     os.makedirs(mask_dir, exist_ok=True)
     os.makedirs(os.path.dirname(log_file), exist_ok=True)
@@ -591,5 +589,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
