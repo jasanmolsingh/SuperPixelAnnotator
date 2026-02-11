@@ -1,10 +1,6 @@
 # SUPERPIXEL SEMANTIC ANNOTATOR FOR MIXED FORAGE CROP SPECIES
 # --------- Use Python 3.11.9 ------------
 
-#Originally saved by author as superpixel_annotator_v3.py
-# In this version, we added Dead Crop label. 
-
-
 # 1. IMPORTS
 import os
 import cv2
@@ -404,6 +400,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
