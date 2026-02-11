@@ -1,5 +1,6 @@
 # SUPERPIXEL SEMANTIC ANNOTATOR FOR MIXED FORAGE CROP SPECIES
 # --------- Use Python 3.11.9 ------------
+# Originally saved by author as superpixel_annotator_v4.py
 
 # v4: vegetation-first + texture-aware SLIC superpixels (species-friendly)
 #     + 2-stage labeling workflow:
@@ -589,3 +590,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
