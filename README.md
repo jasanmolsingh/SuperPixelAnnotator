@@ -3,7 +3,7 @@
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
 ![Status](https://img.shields.io/badge/Status-Active-success.svg)
 
-# 🌿 SuperPixelAnnotator — Label Images by Just Clicking
+# 🌿 SuperPixelAnnotator - Label Images by Just Clicking
 
 Welcome! 👋  
 This repository provides a **superpixel-based semantic annotation tool** to help you quickly create segmentation masks for mixed forage crop species.
