@@ -3,37 +3,48 @@
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
 ![Status](https://img.shields.io/badge/Status-Active-success.svg)
 
-# 🌿 SuperPixelAnnotator - Label Images by Just Clicking
+# 🌿 SuperPixelAnnotator — Label Images by Just Clicking
 
 Welcome! 👋  
-This repository provides a **superpixel-based semantic annotation tool** to help you quickly create segmentation masks for mixed forage crop species.
+This repository provides a superpixel-based semantic annotation tool to help you quickly create segmentation masks for mixed forage crop species.
 
-Instead of labeling every pixel manually (which is extremely slow 😩), this tool divides images into small regions called **superpixels**. You simply click a region, choose a class, and the mask is saved automatically.
-
-Even if you have never used an annotation tool before — this guide will walk you through everything step-by-step.
+Instead of labeling every pixel manually (which is extremely slow 😩), this tool divides images into small regions called superpixels. You simply click a region, choose a class, and the mask is saved.
 
 If this tool helps your research, consider ⭐ starring the repository and citing it using the `CITATION.cff` file!
 
 ---
 
-# 🆕 Two Versions — Which One Should You Use?
+# 🧭 Versions — Which One Should You Use?
 
-This repository contains **two annotator versions**.
+This repository contains three annotator versions.
 
-## 🌱 v2.0 — Recommended for All New Annotations
+## ✅ v2.1 — Recommended (Tiled + Two-Stage Workflow)
 
-Use this if you are starting a new dataset.
+Use this if you are starting a new dataset or want the fastest workflow.
 
-**Why?**
-
-- ✅ Generates smarter superpixels designed for vegetation  
-- ✅ Separates plant regions more effectively  
-- ✅ Uses a **2-stage workflow** to make labeling easier  
-- ✅ Reduces mistakes when labeling soil vs vegetation  
+**What’s new in v2.1**
+- Vegetation-first + texture-aware superpixels
+- 2-stage workflow  
+  Stage A: vegetation-only view (non-veg is black & not clickable)  
+  Stage B: full image (veg + non-veg labelable)
+- NEW: 3×3 tiled annotation
+  - Annotate one enlarged tile at a time
+  - Overview panel shows full image with 3×3 grid + active tile highlight
+  - Progress auto-saves tile-by-tile (mask + tile index)
 
 Run it with:
 
+```bash
+python superpixel_annotator_v2.1.py
 ```
+
+---
+
+## 🌱 v2.0 — Two-Stage Workflow (No tiling)
+
+Run it with:
+
+```bash
 python superpixel_annotator_v2.0.py
 ```
 
@@ -41,45 +52,34 @@ python superpixel_annotator_v2.0.py
 
 ## 🧩 v1.0 — Classic Annotator (Kept for Reproducibility)
 
-This is the original version of the tool.
-
-Use it only if:
-
-- You need to reproduce older experiments  
-- You already started labeling with v1  
-
 Run it with:
 
-```
+```bash
 python superpixel_annotator_v1.0.py
 ```
 
-No setup changes are required between versions — both run almost the same way 👍
-
 ---
 
-# ⚡ Quick Start (Takes ~2 Minutes)
+# ⚡ Quick Start
 
-### 1️⃣ Download the Repository
+### 1️⃣ Clone the repo
 
-```
+```bash
 git clone https://github.com/jasanmolsingh/SuperPixelAnnotator.git
 cd SuperPixelAnnotator
 ```
 
-### 2️⃣ Install Required Libraries
+### 2️⃣ Install requirements
 
-```
+```bash
 pip install -r requirements.txt
 ```
 
-### 3️⃣ Run the Annotator (Recommended)
+### 3️⃣ Run (recommended)
 
+```bash
+python superpixel_annotator_v2.1.py
 ```
-python superpixel_annotator_v2.0.py
-```
-
-That’s it — the labeling window should open 🎉
 
 ---
 
@@ -87,56 +87,46 @@ That’s it — the labeling window should open 🎉
 
 Use **Python 3.11.9**
 
-Check your version:
+Check:
 
-```
+```bash
 python --version
 ```
 
-If you see Python 3.11.x → you're good 👍
-
 ---
 
-# ⚠️ IMPORTANT — Install tkinter (Popup Dependency)
+# ⚠️ Install tkinter (Popup Dependency)
 
-The class selection window uses **tkinter**.
+### Windows  
+Usually included with Python
 
-### 🪟 Windows  
-Usually comes bundled with Python ✅
+### Ubuntu / Debian
 
-### 🐧 Linux (Ubuntu/Debian)
-
-```
-sudo apt-get update
+```bash
 sudo apt-get install python3-tk
 ```
 
-### 🐧 Fedora
+### Fedora
 
-```
+```bash
 sudo dnf install python3-tkinter
 ```
 
-### 🍎 macOS
+### macOS (Homebrew Python)
 
-If using Homebrew Python:
-
-```
+```bash
 brew install tcl-tk
 ```
-
-If tkinter fails, installing Python from python.org typically fixes it.
 
 ---
 
 # 📁 Dataset Setup (VERY IMPORTANT)
 
-This repository is intentionally **code-only**.  
-You must place your dataset locally.
+This repository is code-only. You must place your dataset locally.
 
 Create this structure:
 
-```
+```text
 SuperPixelAnnotator/
 └── dataset/
     ├── images/
@@ -146,25 +136,27 @@ SuperPixelAnnotator/
     │       └── ...
     └── masks/
         └── train/
-            ├── superpixels_labels/        ← v1 output
-            └── superpixels_labels_v2/     ← v2 output
+            ├── superpixels_labels/
+            ├── superpixels_labels_v2/
+            └── superpixels_labels_v2o1_tiles/
 ```
 
 Create folders quickly:
 
-```
+```bash
 mkdir -p dataset/images/train
 mkdir -p dataset/masks/train/superpixels_labels
 mkdir -p dataset/masks/train/superpixels_labels_v2
+mkdir -p dataset/masks/train/superpixels_labels_v2o1_tiles
 ```
 
-Now copy your training images into:
+Copy your training images into:
 
-```
+```text
 dataset/images/train/
 ```
 
-Leave the mask folders empty — the tool fills them automatically ✅
+Leave the mask folders empty — the tool fills them automatically.
 
 ---
 
@@ -172,25 +164,18 @@ Leave the mask folders empty — the tool fills them automatically ✅
 
 The script will:
 
-- ✅ Read images from `dataset/images/train`  
-- ✅ Generate superpixels automatically  
-- ✅ Load existing masks if present  
-- ✅ Resume progress if you stopped earlier  
-- ✅ Display a color legend  
-- ✅ Let you label by clicking  
-
-Each pixel in the saved mask stores a **class ID**.
-
-Example:
-
-Original Image → `IMG_001.jpg`  
-Generated Mask → `IMG_001.png`  
+- Read images from `dataset/images/train`
+- Generate superpixels automatically
+- Load existing masks if present
+- Resume progress if you stopped earlier
+- Display a color legend
+- Let you label by clicking
 
 Unlabeled pixels are saved as **255 (IGNORE)**.
 
 ---
 
-# 🏷️ Available Classes
+# 🏷️ Classes
 
 | ID | Class |
 |----|-------|
@@ -204,100 +189,104 @@ Unlabeled pixels are saved as **255 (IGNORE)**.
 
 ---
 
-# 🖱️ How To Label (Controls)
+# 🖱️ Controls
 
 ## Mouse
 
-- **Left Click** → choose class → labels the entire superpixel  
-- **Right Click** → erase label (sets pixels back to 255)
+- Left Click → label superpixel  
+- Right Click → erase label  
 
-## Keyboard
+## Keyboard (v2.1)
 
 | Key | Action |
 |-----|--------|
-| S | 💾 Save mask |
-| U | ↩️ Undo |
-| R | 💾 Save + reload SAME image |
-| Q / N / D | Close the image |
+| S | Save |
+| U | Undo |
+| R | Save + reload |
+| [ | Previous tile |
+| ] | Next tile |
+| Q / N / D / Esc | Close |
 
-⚠️ The display does NOT auto-refresh after each click (to prevent lag).  
-Press **R** whenever you want a clean refreshed view.
+## Keyboard (v1.0 / v2.0)
 
----
-
-# ✅ After You Close an Image
-
-A popup will ask what you want to do next:
-
-- 🔄 Refresh current image — reload with saved progress  
-- ⏭️ Skip — image will not appear again  
-- 🛑 Stop — safely exit and resume later  
-- ✅ Done — mark image as completed  
-
-Progress is tracked automatically using log files inside `dataset/masks/train/`.
-
-You can stop anytime without losing work 👍
+| Key | Action |
+|-----|--------|
+| S | Save |
+| U | Undo |
+| R | Save + reload |
+| Q / N / D | Close |
 
 ---
 
-# 🌱 What Makes v2 Better? (Simple Explanation)
+# ✅ After Closing an Image
 
-v1 labels everything at once.
+A popup will ask:
 
-v2 guides you through labeling in a smarter way.
+- Refresh current image  
+- Skip  
+- Stop (resume later)  
+- Done  
+- Switch to full stage (only in vegetation mode)
 
-### Stage A — Vegetation Only 🌿
-- Non-vegetation areas appear black  
-- They are NOT clickable  
-- You focus only on plants  
+Progress is tracked automatically inside:
 
-### Stage B — Full Image 🖼️
-After finishing plants, switch to full mode.
-
-Now you can label:
-- Soil  
-- Background  
-- Dead crop  
-- Remaining regions  
-
-v2 remembers your stage automatically — so you can stop and resume anytime.
-
----
-
-# 💾 Output Files
-
-Each labeled image creates a grayscale PNG mask with the same name.
-
-Example:  
-`IMG_001.jpg` → `IMG_001.png`
-
-v1 saves masks to:
-
+```text
+dataset/masks/train/
 ```
+
+---
+
+# 🌱 Two-Stage Workflow (v2.x)
+
+**Stage A — Vegetation Only**  
+Non-vegetation is black and not clickable.
+
+**Stage B — Full Image**  
+Label soil, background, dead crop, remaining regions.
+
+The tool remembers your stage automatically.
+
+---
+
+# 🧩 Tiled Annotation (v2.1)
+
+- Large panel → active tile  
+- Small panel → full image + grid  
+- Tile position is saved automatically  
+
+---
+
+# 💾 Output
+
+```text
+IMG_001.jpg → IMG_001.png
+```
+
+v1:
+
+```text
 dataset/masks/train/superpixels_labels/
 ```
 
-v2 saves masks to:
+v2:
 
-```
+```text
 dataset/masks/train/superpixels_labels_v2/
+```
+
+v2.1:
+
+```text
+dataset/masks/train/superpixels_labels_v2o1_tiles/
 ```
 
 ---
 
 # 🆘 Common Problems
 
-### Popup not appearing  
-👉 tkinter is likely missing — install it.
-
-### "Could not read image"  
-Check that images exist in `dataset/images/train`  
-Supported formats: `.jpg`, `.jpeg`, `.png`
-
-### Clicking does nothing in v2  
-You are probably clicking a black region — those are non-vegetation areas during Stage A.
-
-Switch to full mode when ready.
+Popup not appearing → install tkinter  
+Could not read image → check `dataset/images/train`  
+Clicking does nothing → you are in vegetation stage and clicked non-veg  
 
 ---
 
@@ -306,7 +295,6 @@ Switch to full mode when ready.
 The research work and data collection for this project was conducted in the **KAMS Lab**  
 Department of Agricultural Sciences, Clemson University  
 
-KAMS Lab:  
 https://bulent931.wixsite.com/bulent/kams-lab
 
 ---
@@ -314,11 +302,9 @@ https://bulent931.wixsite.com/bulent/kams-lab
 # 👤 Author
 
 **Jasanmol Singh, M.Sc.**  
-Ph.D. Student | Clemson University, Clemson, SC, USA  
+Ph.D. Student | Clemson University  
 
 Email: jasanms@clemson.edu  
 Website: https://sites.google.com/view/jasanmolsingh/about  
-
----
 
 ⭐ If this tool helps your research, please star the repository and cite it!
