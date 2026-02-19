@@ -1,7 +1,7 @@
 # SUPERPIXEL SEMANTIC ANNOTATOR FOR MIXED FORAGE CROP SPECIES
 # --------- Use Python 3.11.9 ------------
-
-# v5: vegetation-first + texture-aware SLIC superpixels (species-friendly)
+# v2.1 is v5 in author's database
+# v2.1: vegetation-first + texture-aware SLIC superpixels (species-friendly)
 #     + 2-stage labeling workflow:
 #       Stage A: vegetation-only view (non-veg black & non-labelable)
 #       Stage B: full view (veg + non-veg labelable)
@@ -686,12 +686,12 @@ class SuperpixelAnnotator:
 def main():
     image_dir = "dataset_mixture/images/train"
 
-    # v5 outputs (new folder so you don't overwrite old masks)
-    mask_dir = "dataset_mixture/masks/train/superpixels_labels_v5_tiles"
-    log_file = "dataset_mixture/masks/train/processed_log_superpixels_v5_tiles.txt"
-    skip_file = "dataset_mixture/masks/train/skipped_log_superpixels_v5_tiles.txt"
-    stage_file = "dataset_mixture/masks/train/stage_log_superpixels_v5_tiles.txt"
-    tile_file = "dataset_mixture/masks/train/tile_log_superpixels_v5_tiles.txt"
+    # v2.1 outputs (new folder so you don't overwrite old masks)
+    mask_dir = "dataset_mixture/masks/train/superpixels_labels_v2o1_tiles"
+    log_file = "dataset_mixture/masks/train/processed_log_superpixels_v2o1_tiles.txt"
+    skip_file = "dataset_mixture/masks/train/skipped_log_superpixels_v2o1_tiles.txt"
+    stage_file = "dataset_mixture/masks/train/stage_log_superpixels_v2o1_tiles.txt"
+    tile_file = "dataset_mixture/masks/train/tile_log_superpixels_v2o1_tiles.txt"
 
     os.makedirs(mask_dir, exist_ok=True)
     os.makedirs(os.path.dirname(log_file), exist_ok=True)
@@ -820,3 +820,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
