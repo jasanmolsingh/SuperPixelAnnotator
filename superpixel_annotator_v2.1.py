@@ -684,14 +684,14 @@ class SuperpixelAnnotator:
 # MAIN LOOP
 # -------------------------------
 def main():
-    image_dir = "dataset_mixture/images/train"
+    image_dir = "dataset/images/train"
 
     # v2.1 outputs (new folder so you don't overwrite old masks)
-    mask_dir = "dataset_mixture/masks/train/superpixels_labels_v2o1_tiles"
-    log_file = "dataset_mixture/masks/train/processed_log_superpixels_v2o1_tiles.txt"
-    skip_file = "dataset_mixture/masks/train/skipped_log_superpixels_v2o1_tiles.txt"
-    stage_file = "dataset_mixture/masks/train/stage_log_superpixels_v2o1_tiles.txt"
-    tile_file = "dataset_mixture/masks/train/tile_log_superpixels_v2o1_tiles.txt"
+    mask_dir = "dataset/masks/train/superpixels_labels_v2o1_tiles"
+    log_file = "dataset/masks/train/processed_log_superpixels_v2o1_tiles.txt"
+    skip_file = "dataset/masks/train/skipped_log_superpixels_v2o1_tiles.txt"
+    stage_file = "dataset/masks/train/stage_log_superpixels_v2o1_tiles.txt"
+    tile_file = "dataset/masks/train/tile_log_superpixels_v2o1_tiles.txt"
 
     os.makedirs(mask_dir, exist_ok=True)
     os.makedirs(os.path.dirname(log_file), exist_ok=True)
@@ -820,4 +820,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
